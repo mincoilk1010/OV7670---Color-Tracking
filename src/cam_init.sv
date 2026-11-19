@@ -74,6 +74,5 @@ dut_sccb_master
     .o_sda_release(io_sda), 
     .o_done(sccb_done),
     .o_busy(sccb_busy)
-
 );
 endmodule

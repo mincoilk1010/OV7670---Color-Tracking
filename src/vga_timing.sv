@@ -3,10 +3,11 @@ module vga_timing (
     input wire arstn,
     output logic hsync, //active-low
     output logic vsync, //active low
-    output logic [9:0] h_count, //horizontal (0-799)
-    output logic [9:0] v_count, //veritcal (0-524)
+    //output logic [9:0] h_count, //horizontal (0-799)
+    //output logic [9:0] v_count, //veritcal (0-524)
     output logic active
 ); 
+    logic [9:0] h_count, v_count;
     localparam TOTAL_H = 800, ACTIVE_H = 640, FRONT_PORCH_H = 16, SYNC_H = 96, BACK_PORCH_H = 48;
     localparam TOTAL_V = 525, ACTIVE_V = 480, FRONT_PORCH_V = 10, SYNC_V = 2, BACK_PORCH_V = 33;
 

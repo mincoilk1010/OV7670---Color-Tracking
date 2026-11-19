@@ -10,7 +10,8 @@ module cam_capture (
     input i_vsync, //default setting: vsync is sent with negedge of pclk
 
     output logic [11:0] o_pixel_data, //12 bit RGB444: {RRRR, GGGG, BBBB}
-    output logic [18:0] o_pixel_addr //800x525 pixels -> 420 000 pixels -> choose 19 bits width
+    output logic [18:0] o_pixel_addr, //800x525 pixels -> 420 000 pixels -> choose 19 bits width
+    output logic o_wr
 );
 
 typedef enum logic [1:0] {
@@ -82,8 +83,10 @@ always_ff @(posedge pclk or negedge arstn) begin
         o_pixel_addr <= 0;
         r_half_data <= 1'b0;
         pixel_data <= 4'b0;
+        o_wr <= 1'b0;
     end
     else begin
+        o_wr <= 1'b0;
         case(current_state)
             CONFIG_WAIT: begin
                 o_pixel_data <= 0;
@@ -104,6 +107,7 @@ always_ff @(posedge pclk or negedge arstn) begin
                     else begin
                         o_pixel_addr <= o_pixel_addr + 1;
                         o_pixel_data <= {pixel_data, i_pixel_byte};
+                        o_wr <= 1'b1;
                     end
                 end
                 else begin

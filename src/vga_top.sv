@@ -1,15 +1,22 @@
 module vga_top (
     input clk,
     input arstn,
-    output hsync,
-    output vsync,
-    output [3:0] red,
-    output [3:0] green,
-    output [3:0] blue
+    input i_wr,
+    input [18:0] i_wr_addr,
+    input [11:0] i_wr_data,
+    output logic o_hsync_delay, //1clk
+    output logic o_vsync_delay, //1clk
+    output [3:0] o_red,
+    output [3:0] o_green,
+    output [3:0] o_blue
 );
     wire clk_25Mhz;
     wire active;
     wire [9:0] h_count, v_count;
+    wire hsync, vsync;
+    wire [18:0] bram_read_addr;
+    wire [11:0] mem_pixel_color;
+    logic active_delay;
 
     clk_div  
     #(
@@ -28,12 +35,44 @@ module vga_top (
         .arstn(arstn),
         .hsync(hsync),
         .vsync(vsync),
-        .h_count(h_count),
-        .v_count(v_count),
+        // .h_count(h_count),
+        // .v_count(v_count),
         .active(active)
     );
 
-    assign red = (active) ? 4'hF : 4'h0;
-    assign green = (active) ? 4'hF : 4'h0;
-    assign blue = (active) ? 4'hF : 4'h0;
+    mem_bram bram (
+        .i_wclk(clk_25Mhz),
+        .i_wr(i_wr),
+        .i_wr_addr(i_wr_addr),
+        .i_wr_data(i_wr_data),
+        .i_rclk(clk_25Mhz),
+        .i_rd_addr(bram_read_addr),
+        .o_rd_data(mem_pixel_color)
+    );
+
+    vga_driver vga_driver_final (
+        .clk(clk_25Mhz),
+        .arstn(arstn),
+        .i_mem_pixel_color(mem_pixel_color),
+        .i_active(active),
+        .i_active_delay(active_delay),
+        .o_mem_read_addr(bram_read_addr),
+        .o_red(o_red),
+        .o_green(o_green),
+        .o_blue(o_blue)
+    );
+
+    //active_delay, hsync_delay, vsync_delay
+    always @(posedge clk_25Mhz or negedge arstn) begin
+        if(~arstn) begin
+            active_delay <= 1'b0;
+            o_hsync_delay <= 1'b1;
+            o_vsync_delay <= 1'b1;
+        end
+        else begin
+            active_delay <= active;
+            o_hsync_delay <= hsync;
+            o_vsync_delay <= vsync;
+        end
+    end
 endmodule
