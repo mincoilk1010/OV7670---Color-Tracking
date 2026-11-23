@@ -4,8 +4,8 @@ module vga_driver (
     input wire [11:0] i_mem_pixel_color,
     input i_active, //not delay
     input i_active_delay,
-    input i_vsync_delay, 
-    input i_hsync_delay,
+    //input i_vsync_delay, 
+    //input i_hsync_delay,
 
     output logic [18: 0] o_mem_read_addr,
     

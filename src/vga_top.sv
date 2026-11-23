@@ -1,6 +1,7 @@
 module vga_top (
     input clk,
     input arstn,
+    input i_pclk,
     input i_wr,
     input [18:0] i_wr_addr,
     input [11:0] i_wr_data,
@@ -12,7 +13,6 @@ module vga_top (
 );
     wire clk_25Mhz;
     wire active;
-    wire [9:0] h_count, v_count;
     wire hsync, vsync;
     wire [18:0] bram_read_addr;
     wire [11:0] mem_pixel_color;
@@ -35,13 +35,11 @@ module vga_top (
         .arstn(arstn),
         .hsync(hsync),
         .vsync(vsync),
-        // .h_count(h_count),
-        // .v_count(v_count),
         .active(active)
     );
 
     mem_bram bram (
-        .i_wclk(clk_25Mhz),
+        .i_wclk(i_pclk),
         .i_wr(i_wr),
         .i_wr_addr(i_wr_addr),
         .i_wr_data(i_wr_data),

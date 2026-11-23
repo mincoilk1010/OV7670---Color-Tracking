@@ -71,20 +71,16 @@ module cam_config
                 if(rom_data_reg == 16'hFF_FF) begin
                     next_state = STOP;
                 end
-                else begin
-                    if(o_sccb_start == 1'b1) begin
-                        next_state = SEND;
-                    end
+                else if(rom_data_reg == 16'hFF_F0) begin
+                    next_state = WAIT_DELAY;
+                end
+                else if(o_sccb_start == 1'b1) begin
+                    next_state = SEND;
                 end
             end
             SEND: begin
                 if(i_sccb_done) begin
-                    if(i_rom_data == 16'h12_80) begin
-                        next_state = WAIT_DELAY;
-                    end
-                    else begin
-                        next_state = RD_ROM_AND_PREPARE_SCCB;
-                    end
+                    next_state = RD_ROM_AND_PREPARE_SCCB;
                 end
             end
             WAIT_DELAY: begin
@@ -108,6 +104,7 @@ module cam_config
             o_sccb_mode <= 0;
             o_sccb_data <= 0;
             rom_data_reg <= 0;
+            o_config_done <= 0;
         end
         else begin
             case(current_state)
@@ -124,14 +121,18 @@ module cam_config
                     if(cnt == 'd1) begin
                         rom_data_reg <= i_rom_data;
                     end
-                    else begin
-                        if(cnt > 'd1 && rom_data_reg != 16'hFF_FF) begin
-                            o_sccb_sub_addr <= rom_data_reg[15:8];
-                            o_sccb_data <= rom_data_reg[7:0];
-                            if(i_sccb_ready) begin
-                                o_sccb_start <= 1;
-                                o_sccb_mode <= 2'd1;
-                            end
+                    else if(cnt > 'd1) begin
+                        if(rom_data_reg == 16'hFF_F0) begin
+                            o_rom_addr   <= o_rom_addr + 1;  
+                            rom_data_reg <= 0;
+                        end
+                    else if(rom_data_reg != 16'hFF_FF) begin
+                        o_sccb_sub_addr <= rom_data_reg[15:8];
+                        o_sccb_data     <= rom_data_reg[7:0];
+                        if(i_sccb_ready) begin
+                            o_sccb_start <= 1;
+                            o_sccb_mode  <= 2'd1;
+                        end
                         end
                     end
                 end
