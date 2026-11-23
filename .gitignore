@@ -1,0 +1,8 @@
+# Simulation waveform
+*.vcd
+
+# Vivado simulation files
+*.wdb
+*.jou
+*.log
+*.str
