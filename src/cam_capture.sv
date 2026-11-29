@@ -1,7 +1,12 @@
 //frame buffer
 `timescale 1ns/1ps
 
-module cam_capture (
+module cam_capture  
+#(
+    parameter SCALE  = 4,
+    parameter ADDR_W = 15
+)
+(
     input pclk,
     input arstn,
     input i_config_done,
@@ -90,11 +95,11 @@ always_ff @(posedge pclk or negedge arstn) begin
         case(current_state)
             CONFIG_WAIT: begin
                 o_pixel_data <= 0;
-                o_pixel_addr <= 0;
+                o_pixel_addr <= '1; //because first addr is FFF..FFF -> addr + 1 = 19'd0
                 r_half_data <= 1'b0;
             end
             IDLE: begin
-                o_pixel_addr <= 0;
+                o_pixel_addr <= '1; 
                 o_pixel_data <= 0;
                 r_half_data <= 1'b0;
             end
@@ -105,7 +110,7 @@ always_ff @(posedge pclk or negedge arstn) begin
                         pixel_data <= i_pixel_byte[3:0];
                     end
                     else begin
-                        o_pixel_addr <= o_pixel_addr + 1;
+                        o_pixel_addr <= o_pixel_addr + 1; 
                         o_pixel_data <= {pixel_data, i_pixel_byte};
                         o_wr <= 1'b1;
                     end

@@ -10,8 +10,13 @@ module mem_bram (
     input [18:0] i_rd_addr,
     output logic [19:0] o_rd_data
 );
-localparam WIDTH = 12;
-localparam DEPTH = 640 * 480;
+localparam WIDTH = 15; //160x120
+//localparam WIDTH = 17; //320x240
+//localparam WIDTH = 19; //640x480
+
+//localparam DEPTH = 640 * 480; -> arty a7 35t cant use
+//localparam DEPTH = 320 * 240; -> for arty a7 35t
+localparam DEPTH = 160*120; //for tang nano 9k 
 
 logic [WIDTH-1: 0] mem [0: DEPTH - 1];
 

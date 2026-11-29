@@ -2,7 +2,10 @@
 module top 
 #(
     parameter CLK_IN_KHZ = 100_000, //100 MHz
-    parameter SCL_CLK_FREQ_KHZ = 200 //200 khz
+    parameter SCL_CLK_FREQ_KHZ = 200, //200 khz
+    parameter IMG_W = 160, // độ rộng ảnh lưu trong BRAM
+    parameter IMG_H = 120, // độ cao ảnh lưu trong BRAM
+    parameter SCALE = 4 // hệ số phóng to khi hiển thị
 )
 (
     input clk,
@@ -25,10 +28,13 @@ module top
     output wire [3:0] o_green,
     output wire [3:0] o_blue
 );
+    localparam DEPTH  = IMG_W * IMG_H;
+    localparam ADDR_W = $clog2(DEPTH);
 
     wire wr_en;
     wire [11:0] pixel_data;
     wire [18:0] pixel_addr;
+    
     vga_top top_vga (
         .clk(clk),
         .arstn(arstn),
