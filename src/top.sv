@@ -3,9 +3,9 @@ module top
 #(
     parameter CLK_IN_KHZ = 100_000, //100 MHz
     parameter SCL_CLK_FREQ_KHZ = 200, //200 khz
-    parameter IMG_W = 160, // độ rộng ảnh lưu trong BRAM
-    parameter IMG_H = 120, // độ cao ảnh lưu trong BRAM
-    parameter SCALE = 4 // hệ số phóng to khi hiển thị
+    parameter IMG_W = 320, 
+    parameter IMG_H = 240, 
+    parameter SCALE = 2 
 )
 (
     input clk,
@@ -33,9 +33,19 @@ module top
 
     wire wr_en;
     wire [11:0] pixel_data;
-    wire [18:0] pixel_addr;
+    wire [ADDR_W-1:0] pixel_addr;
     
-    vga_top top_vga (
+    vga_top 
+    #(
+        .CLK_IN_KHZ(CLK_IN_KHZ),
+        .SCL_CLK_FREQ_KHZ(SCL_CLK_FREQ_KHZ),
+        .IMG_W(IMG_W),
+        .IMG_H(IMG_H),
+        .SCALE(SCALE),
+        .ADDR_W(ADDR_W)
+    )
+    top_vga 
+    (
         .clk(clk),
         .arstn(arstn),
         .i_pclk(i_pclk),
@@ -52,7 +62,9 @@ module top
     cam_top 
     #(
         .CLK_IN_KHZ(CLK_IN_KHZ),
-        .SCL_CLK_FREQ_KHZ(SCL_CLK_FREQ_KHZ)
+        .SCL_CLK_FREQ_KHZ(SCL_CLK_FREQ_KHZ),
+        .SCALE(SCALE),
+        .ADDR_W(ADDR_W)
     ) 
     top_cam 
     (

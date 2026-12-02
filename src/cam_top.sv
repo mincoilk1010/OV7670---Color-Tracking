@@ -3,7 +3,11 @@
 module cam_top 
 #(
     parameter CLK_IN_KHZ = 100_000, //100 MHz
-    parameter SCL_CLK_FREQ_KHZ = 200 //200 khz
+    parameter SCL_CLK_FREQ_KHZ = 200, //200 khz
+    //parameter IMG_W = 320, // độ rộng ảnh lưu trong BRAM
+    //parameter IMG_H = 240, // độ cao ảnh lưu trong BRAM
+    parameter SCALE = 2, // hệ số phóng to khi hiển thị
+    parameter ADDR_W = 17
 )
 (
     input clk,
@@ -20,7 +24,7 @@ module cam_top
     output wire o_sioc,
     output wire o_xclk,
     output wire [11:0] o_pixel_data,
-    output wire [18:0] o_pixel_addr,
+    output wire [ADDR_W-1:0] o_pixel_addr,
     //output wire o_pclk,
     output wire o_reset,
     output wire o_pwdn,
@@ -42,6 +46,7 @@ btn_debounce
     .i_in(i_start),
     .o_out(config_start)
 );
+
 cam_init 
 #(
     .CLK_IN_KHZ(CLK_IN_KHZ),
@@ -57,7 +62,12 @@ configure_cam
     .io_sda(io_siod)
 );
 
-cam_capture camera_capture 
+cam_capture
+#(
+    .SCALE(SCALE),
+    .ADDR_W(ADDR_W)
+) 
+camera_capture 
 (
     .pclk(i_pclk),
     .arstn(arstn),
