@@ -58,7 +58,7 @@ module vga_top
 
     mem_bram 
     #(
-        .WIDTH(ADDR_W),
+        .ADDR_W(ADDR_W),
         .DEPTH(DEPTH)
     )
     bram (

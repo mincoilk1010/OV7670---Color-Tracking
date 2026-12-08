@@ -3,26 +3,26 @@
 module mem_bram 
 #(
     // parameter WIDTH = 15; //160x120
-    parameter WIDTH = 17, //320x240
+    parameter ADDR_W = 17, //320x240
     //parameter WIDTH = 19; //640x480
 
     //parameter DEPTH = 640 * 480; //-> arty a7 35t cant use
-    parameter DEPTH = 320 * 240, //-> for arty a7 35t
+    parameter DEPTH = 320 * 240 //-> for arty a7 35t
     // parameter DEPTH = 160*120; //for tang nano 9k 
 
 )
 (
     input i_wclk, //pclk
     input i_wr,
-    input [18:0] i_wr_addr,
+    input [ADDR_W-1:0] i_wr_addr,
     input [11:0] i_wr_data,
     
     input i_rclk, //25 Mhz
-    input [18:0] i_rd_addr,
-    output logic [19:0] o_rd_data
+    input [ADDR_W-1:0] i_rd_addr,
+    output logic [11:0] o_rd_data
 );
 
-logic [WIDTH-1: 0] mem [0: DEPTH - 1];
+logic [11: 0] mem [0: DEPTH - 1];
 
 always @(posedge i_wclk) begin
     if(i_wr) begin
