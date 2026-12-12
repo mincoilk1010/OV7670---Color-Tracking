@@ -5,7 +5,8 @@ module top
     parameter SCL_CLK_FREQ_KHZ = 200, //200 khz
     parameter IMG_W = 320, 
     parameter IMG_H = 240, 
-    parameter SCALE = 2 
+    parameter SCALE = 2,
+    parameter STEP = 1
 )
 (
     input clk,
@@ -16,6 +17,9 @@ module top
     input i_href,
     input i_vsync, 
     input i_sw_mode, //switch mask and normal mode
+    input [2:0] i_sel, //select YCrBr channel to change value (Eg Y_MAX, Y_MIN, Cr_MIN, Cr_MAX,...)
+    input i_btn_up,
+    input i_btn_dwn,
 
     inout wire io_siod,
 
@@ -25,14 +29,12 @@ module top
     output wire o_pwdn,
     output wire o_hsync,
     output wire o_vsync,
+    //output wire o_led_dbg,
     output wire [3:0] o_red,
     output wire [3:0] o_green,
-    output wire [3:0] o_blue
-);
-    localparam [7:0] Y_MIN  = 8'd30,  Y_MAX  = 8'd255;
-    localparam [7:0] CB_MIN = 8'd0,   CB_MAX = 8'd120;
-    localparam [7:0] CR_MIN = 8'd160, CR_MAX = 8'd255;
-    
+    output wire [3:0] o_blue,
+    output wire [7:0] o_disp
+);  
     localparam DEPTH  = IMG_W * IMG_H;
     localparam ADDR_W = $clog2(DEPTH);
 
@@ -42,6 +44,46 @@ module top
 
     wire [7:0] y, cb, cr;
     wire hit;
+    //assign o_led_dbg = i_sw_mode;
+    
+    wire btn_up;
+    wire btn_dwn;
+
+    debounce btn_up_debounce(
+        .clk(clk),
+        .arstn(arstn),
+        .i_in(i_btn_up),
+        .o_out(btn_up)
+    );
+
+    debounce btn_dwn_debounce(
+        .clk(clk),
+        .arstn(arstn),
+        .i_in(i_btn_dwn),
+        .o_out(btn_dwn)
+    );
+
+    wire [7:0] y_min, y_max, cb_min, cb_max, cr_min, cr_max;
+    thresh_ctrl 
+    #(
+        .STEP(STEP)
+    )
+    thresholding_ctrl 
+    (
+        .pclk(i_pclk),
+        .arstn(arstn),
+        .i_sel(i_sel), 
+        .i_btn_up(btn_up), 
+        .i_btn_dwn(btn_dwn),
+
+        .o_y_min(y_min),
+        .o_y_max(y_max), 
+        .o_cb_min(cb_min), 
+        .o_cb_max(cb_max), 
+        .o_cr_min(cr_min), 
+        .o_cr_max(cr_max),
+        .o_disp(o_disp)
+    );
 
     RGB_to_YCbCr RGB_to_YCbCr_cnv (
         .i_rgb(pixel_data),
@@ -50,16 +92,16 @@ module top
         .o_cr(cr)
     );
 
-    color_thresh u_thr (
+    color_thresholding u_thr (
     .i_y(y), 
     .i_cb(cb), 
     .i_cr(cr),
-    .i_y_min(Y_MIN),   
-    .i_y_max(Y_MAX),
-    .i_cb_min(CB_MIN), 
-    .i_cb_max(CB_MAX),
-    .i_cr_min(CR_MIN), 
-    .i_cr_max(CR_MAX),
+    .i_y_min(y_min),   
+    .i_y_max(y_max),
+    .i_cb_min(cb_min), 
+    .i_cb_max(cb_max),
+    .i_cr_min(cr_min), 
+    .i_cr_max(cr_max),
     .o_hit(hit)
     );
                
