@@ -4,14 +4,13 @@ Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển
 
 ---
 
-##  Video Demo
+## Video Demo
 
-> Nhấn vào ảnh bên dưới để xem video chạy thực tế trên YouTube:
+> Nhấn vào từng ảnh bên dưới để xem video chạy thực tế trên YouTube:
 
-[![Demo Red Color Tracking](https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg)]([https://www.youtube.com/watch?v=<VIDEO_ID>](https://youtube.com/shorts/C9cbxi1QwPM?si=hPeEPeO3BM6y0cDO))
-[![Demo Blue Color Tracking](https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg)]([https://www.youtube.com/watch?v=<VIDEO_ID>](https://youtube.com/shorts/jDq5TNT-V7I?si=XgCrK2bB6MSnJXbU))
-[![Demo Blue Color Tracking](https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg)]([https://www.youtube.com/watch?v=<VIDEO_ID>](https://youtube.com/shorts/Hq3_MY85FcQ?si=7SmpEKI3e0ZwZzeL))
-<!-- Hoặc nếu muốn phát video trực tiếp trên GitHub, kéo-thả file .mp4 vào đây và thay thế dòng trên -->
+| Red Color Tracking | Green Color Tracking | Blue Color Tracking |
+| :---: | :---: | :---: |
+| [![Demo Red](https://img.youtube.com/vi/C9cbxi1QwPM/hqdefault.jpg)](https://youtube.com/shorts/C9cbxi1QwPM) | [![Demo Green](https://img.youtube.com/vi/jDq5TNT-V7I/hqdefault.jpg)](https://youtube.com/shorts/jDq5TNT-V7I) | [![Demo Blue](https://img.youtube.com/vi/Hq3_MY85FcQ/hqdefault.jpg)](https://youtube.com/shorts/Hq3_MY85FcQ) |
 
 ---
 
