@@ -1,81 +1,69 @@
 `timescale 1ns/1ps
 module thresh_ctrl 
-#(
-    parameter STEP = 1
-)
 (
-    input pclk,
-    input arstn,
+    input wire pclk,
+    input wire arstn,
 
-    input [2:0] i_sel, //000: Y_MIN, 001: Y_MAX, 010: Cb_MIN, 011: Cb_MAX, 100: Cr_MIN, 101: Cr_MAX
-    input i_btn_up, 
-    input i_btn_dwn,
+    input wire [2:0] i_sel, //000: RED, 001: GREEN, 010: BLUE
 
-    output wire [7:0] o_y_min, o_y_max, o_cb_min, o_cb_max, o_cr_min, o_cr_max,
-    output wire [7:0] o_disp //value that i_sel is poiting to (Eg: Y_MIN, Y_MAX,...) -> use LED to debug
+    output logic [7:0] o_y_min, o_y_max, o_cb_min, o_cb_max, o_cr_min, o_cr_max
 );
 
-logic btn_up_prev, btn_up_current;
-logic btn_dwn_prev, btn_dwn_current;
-logic [2:0] sel_q1, sel_q2;
+logic [1:0] sel_q1, sel_q2;
 
 always_ff @(posedge pclk or negedge arstn) begin
     if(~arstn) begin
-        btn_up_prev <= 1'b0;
-        btn_up_current <= 1'b0;
-        btn_dwn_prev <= 1'b0;
-        btn_dwn_current <= 1'b0;
         sel_q1 <= 3'd0;
         sel_q2 <= 3'd0;
     end
     else begin
-        btn_up_prev <= btn_up_current;
-        btn_up_current <= i_btn_up;
-
-        btn_dwn_prev <= btn_dwn_current;
-        btn_dwn_current <= i_btn_dwn;
-
         sel_q1 <= i_sel;
         sel_q2 <= sel_q1;
     end
 end 
 
-wire up_pulse, dwn_pulse, sel_ok;
-assign up_pulse = (!btn_up_prev) && (btn_up_current);
-assign dwn_pulse = (!btn_dwn_prev) && (btn_dwn_current);
-
-assign sel_ok = (sel_q2 <= 3'd5);
-
 logic [7:0] thr [0:5];
 
-always_ff @(posedge pclk or negedge arstn) begin
-    if(~arstn) begin
-        thr[0] <= 8'd30;  thr[1] <= 8'd255;   // Y_MIN,  Y_MAX
-        thr[2] <= 8'd0;   thr[3] <= 8'd120;   // CB_MIN, CB_MAX
-        thr[4] <= 8'd160; thr[5] <= 8'd255;   // CR_MIN, CR_MAX
-    end
-    else if(sel_ok) begin
-        if(up_pulse) begin
-            if(thr[sel_q2] > 8'd255 - STEP) begin
-                thr[sel_q2] <= 8'd255;
-            end
-            else begin
-                thr[sel_q2] <= thr[sel_q2] + STEP;
-            end
+
+always_comb begin
+    o_y_max = 8'd255;
+    case (sel_q2)
+        2'd0: begin // RED: tách hẳn lên vùng Cb cao & Cr cao
+            o_y_min  = 8'd25;
+            o_cb_min = 8'd80;  o_cb_max = 8'd126;
+            o_cr_min = 8'd172; o_cr_max = 8'd255;
         end
-        else if(dwn_pulse) begin
-            if(thr[sel_q2] < STEP) begin
-                thr[sel_q2] <= 0;
-            end
-            else begin
-                thr[sel_q2] <= thr[sel_q2] - STEP;
-            end
+//        3'd1: begin // ORANGE: giữ Cb thấp & Cr trung bình
+//            o_y_min  = 8'd50;
+//            o_cb_min = 8'd50;  o_cb_max = 8'd86;
+//            o_cr_min = 8'd150; o_cr_max = 8'd186;
+//        end
+//        3'd2: begin // YELLOW
+//            o_y_min  = 8'd80;
+//            o_cb_min = 8'd35;  o_cb_max = 8'd105;
+//            o_cr_min = 8'd122; o_cr_max = 8'd147;
+//        end
+        2'd1: begin // GREEN
+            o_y_min  = 8'd30;  o_y_max  = 8'd230;
+            o_cb_min = 8'd20;  o_cb_max = 8'd106;
+            o_cr_min = 8'd15;  o_cr_max = 8'd105;
         end
-    end 
+        2'd2: begin // BLUE
+            o_y_min  = 8'd110; o_y_max  = 8'd255;
+            o_cb_min = 8'd130; o_cb_max = 8'd200;
+            o_cr_min = 8'd70;  o_cr_max = 8'd122;
+        end
+//        2'd3: begin // PURPLE
+//            o_y_min  = 8'd15;
+//            o_cb_min = 8'd140; o_cb_max = 8'd210;
+//            o_cr_min = 8'd138; o_cr_max = 8'd200;
+//        end
+        default: begin
+            o_y_min  = 8'd255;
+            o_cb_min = 8'd255; o_cb_max = 8'd0;
+            o_cr_min = 8'd255; o_cr_max = 8'd0;
+        end
+    endcase
 end
 
-assign o_y_min  = thr[0];  assign o_y_max  = thr[1];
-assign o_cb_min = thr[2];  assign o_cb_max = thr[3];
-assign o_cr_min = thr[4];  assign o_cr_max = thr[5];
-assign o_disp   = sel_ok ? thr[sel_q2] : 8'd0;
 endmodule

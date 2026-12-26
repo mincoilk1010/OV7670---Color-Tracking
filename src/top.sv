@@ -5,8 +5,7 @@ module top
     parameter SCL_CLK_FREQ_KHZ = 200, //200 khz
     parameter IMG_W = 320, 
     parameter IMG_H = 240, 
-    parameter SCALE = 2,
-    parameter STEP = 1
+    parameter SCALE = 2
 )
 (
     input clk,
@@ -17,7 +16,7 @@ module top
     input i_href,
     input i_vsync, 
     input i_sw_mode, //switch mask and normal mode
-    input [2:0] i_sel, //select YCrBr channel to change value (Eg Y_MAX, Y_MIN, Cr_MIN, Cr_MAX,...)
+    input [1:0] i_sel, 
     input i_btn_up,
     input i_btn_dwn,
 
@@ -33,7 +32,7 @@ module top
     output wire [3:0] o_red,
     output wire [3:0] o_green,
     output wire [3:0] o_blue,
-    output wire [7:0] o_disp
+    output wire [1:0] o_current_color
 );  
     localparam DEPTH  = IMG_W * IMG_H;
     localparam ADDR_W = $clog2(DEPTH);
@@ -45,44 +44,24 @@ module top
     wire [7:0] y, cb, cr;
     wire hit;
     //assign o_led_dbg = i_sw_mode;
+    wire [11:0] disp_pix;
     
     wire btn_up;
     wire btn_dwn;
 
-    debounce btn_up_debounce(
-        .clk(clk),
-        .arstn(arstn),
-        .i_in(i_btn_up),
-        .o_out(btn_up)
-    );
-
-    debounce btn_dwn_debounce(
-        .clk(clk),
-        .arstn(arstn),
-        .i_in(i_btn_dwn),
-        .o_out(btn_dwn)
-    );
-
     wire [7:0] y_min, y_max, cb_min, cb_max, cr_min, cr_max;
-    thresh_ctrl 
-    #(
-        .STEP(STEP)
-    )
-    thresholding_ctrl 
+    
+    thresh_ctrl thresholding_ctrl 
     (
         .pclk(i_pclk),
         .arstn(arstn),
         .i_sel(i_sel), 
-        .i_btn_up(btn_up), 
-        .i_btn_dwn(btn_dwn),
-
         .o_y_min(y_min),
         .o_y_max(y_max), 
         .o_cb_min(cb_min), 
         .o_cb_max(cb_max), 
         .o_cr_min(cr_min), 
-        .o_cr_max(cr_max),
-        .o_disp(o_disp)
+        .o_cr_max(cr_max)
     );
 
     RGB_to_YCbCr RGB_to_YCbCr_cnv (
@@ -109,7 +88,8 @@ module top
     always @(posedge i_pclk) {sw_q2, sw_q1} <= {sw_q1, i_sw_mode};
     wire sw_mode_sync = sw_q2;
 
-    wire [11:0] disp_pix = sw_mode_sync ? (hit ? 12'hFFF : 12'h000) : pixel_data;
+    
+    //wire [11:0] disp_pix = sw_mode_sync ? (hit ? 12'hFFF : 12'h000) : pixel_data;
     
     vga_top 
     #(
@@ -160,4 +140,62 @@ module top
         .o_pwdn(o_pwdn),
         .o_wr(wr_en)
     );
+
+
+    wire [8:0] px, cx, bb_x_min, bb_x_max;     // X_W = 9
+    wire [7:0] py, cy, bb_y_min, bb_y_max;     // Y_W = 8
+    wire       frame_end, found;
+
+    pixel_coord #(.IMG_W(IMG_W), .IMG_H(IMG_H)) u_coord (
+    .pclk(i_pclk), 
+    .arstn(arstn), 
+    .i_vsync(i_vsync), 
+    .i_valid(wr_en),
+    .o_x(px), 
+    .o_y(py), 
+    .o_frame_end(frame_end)
+);
+
+centroid #(
+    .IMG_W(IMG_W), 
+    .IMG_H(IMG_H), 
+    .MIN_COUNT(200)
+) 
+u_cent (
+    .pclk(i_pclk), 
+    .arstn(arstn), 
+    .i_frame_end(frame_end),
+    .i_valid(wr_en), 
+    .i_hit(hit), 
+    .i_x(px), 
+    .i_y(py),
+    .o_cx(cx), 
+    .o_cy(cy),
+    .o_x_min(bb_x_min), 
+    .o_x_max(bb_x_max), 
+    .o_y_min(bb_y_min), 
+    .o_y_max(bb_y_max),
+    .o_found(found)
+);
+
+overlay #(
+    .X_W(9), 
+    .Y_W(8)) 
+u_ovl (
+    .i_x(px), 
+    .i_y(py), 
+    .i_cx(cx), 
+    .i_cy(cy),
+    .i_x_min(bb_x_min), 
+    .i_x_max(bb_x_max), 
+    .i_y_min(bb_y_min), 
+    .i_y_max(bb_y_max),
+    .i_found(found), 
+    .i_hit(hit), 
+    .i_mode(sw_mode_sync),
+    .i_pix(pixel_data), 
+    .o_pix(disp_pix)
+);
+
+assign o_current_color = i_sel;
 endmodule

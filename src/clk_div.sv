@@ -5,8 +5,8 @@ module clk_div
     parameter CNT_MAX = (FREQ_IN/(2*FREQ_OUT)) - 1
 )
 (
-    input logic clk_in,
-    input logic arstn, 
+    input wire clk_in,
+    input wire arstn, 
     output logic clk_out 
 );
     logic [$clog2(CNT_MAX + 1) - 1 : 0] cnt;

@@ -242,7 +242,7 @@ module sccb_master
                 end
                 BIT_9_PHASE1: begin
                     o_scl <= current_scl_clk_flag;
-                    o_sda_release <= 1;
+                    if (cnt == CNT_HD_DAT) o_sda_release <= 1'b1;
                     if(mode_reg == W_3_PHASE || mode_reg == W_2_PHASE) begin
                         shift_left_register <= sub_addr_reg;
                     end
@@ -270,7 +270,7 @@ module sccb_master
                 end
                 BIT_9_PHASE2: begin
                     o_scl <= (current_scl_clk_flag) ? 1'b1 : 1'b0;
-                    o_sda_release <= 1;
+                    if (cnt == CNT_HD_DAT) o_sda_release <= 1'b1;
                     if(mode_reg == W_3_PHASE) begin
                         shift_left_register <= wdata_reg;
                     end
@@ -287,7 +287,7 @@ module sccb_master
                 end
                 BIT_9_PHASE3: begin
                     o_scl <= current_scl_clk_flag;
-                    o_sda_release <= 1;
+                    if (cnt == CNT_HD_DAT) o_sda_release <= 1'b1;
                 end
                 STOP: begin
                     if(cnt < CNT_HD_DAT) begin

@@ -4,12 +4,12 @@ module cam_config
     parameter CLK_IN_KHZ = 100_000
 )
 (
-    input clk, 
-    input arstn,
-    input i_config_start,
-    input i_sccb_ready,
-    input i_sccb_done,
-    input [15:0] i_rom_data,
+    input wire clk, 
+    input wire arstn,
+    input wire i_config_start,
+    input wire i_sccb_ready,
+    input wire i_sccb_done,
+    input wire [15:0] i_rom_data,
     output logic [7:0] o_rom_addr,
     output logic o_sccb_start,
     output logic [7:0] o_sccb_sub_addr,

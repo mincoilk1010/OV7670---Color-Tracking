@@ -6,13 +6,13 @@ module cam_init
     parameter SCL_CLK_FREQ_KHZ = 200 //200 khz
 )
 (
-    input clk,
-    input arstn,
-    input i_config_start,
+    input wire clk,
+    input wire arstn,
+    input wire i_config_start,
 
-    output o_scl,
-    output o_config_done,
-    inout io_sda
+    output wire o_scl,
+    output wire o_config_done,
+    inout wire io_sda
 
 );
 
@@ -25,6 +25,9 @@ wire [7:0] sccb_sub_addr;
 wire [7:0] sccb_data;
 wire [1:0] sccb_mode;
 wire [7:0] sccb_rd_data; //not neccessory
+
+wire sda_release;
+assign io_sda = sda_release ? 1'bz : 1'b0;
 
 
 ov7670_rom rom_mem 
@@ -71,7 +74,7 @@ dut_sccb_master
     .i_mode(sccb_mode), 
     .o_rdata(sccb_rd_data),
     .o_scl(o_scl),
-    .o_sda_release(io_sda), 
+    .o_sda_release(sda_release), 
     .o_done(sccb_done),
     .o_busy(sccb_busy)
 );

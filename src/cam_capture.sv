@@ -7,12 +7,12 @@ module cam_capture
     parameter ADDR_W = 17
 )
 (
-    input pclk,
-    input arstn,
-    input i_config_done,
-    input [7:0] i_pixel_byte,
-    input i_href,
-    input i_vsync, //default setting: vsync is sent with negedge of pclk
+    input wire pclk,
+    input wire arstn,
+    input wire i_config_done,
+    input wire [7:0] i_pixel_byte,
+    input wire i_href,
+    input wire i_vsync, //default setting: vsync is sent with negedge of pclk
     output logic [11:0] o_pixel_data, //12 bit RGB444: {RRRR, GGGG, BBBB}
     output logic [ADDR_W-1:0] o_pixel_addr, 
     output logic o_wr

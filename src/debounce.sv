@@ -4,9 +4,9 @@ module debounce
     parameter CLK_IN_KHZ = 100_000 //100Mhz
 )
 (
-    input clk,
-    input arstn,
-    input i_in,
+    input wire clk,
+    input wire arstn,
+    input wire i_in,
     output logic o_out
 );
 localparam DEBOUNCE_TIME = (CLK_IN_KHZ / 50) * 1000; //20ms

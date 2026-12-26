@@ -82,7 +82,7 @@ module vga_top
         .clk(clk_25Mhz),
         .arstn(arstn),
         .i_mem_pixel_color(mem_pixel_color),
-        .i_active(active),
+        .i_active(active),  
         .i_active_delay(active_delay),
         .o_mem_read_addr(bram_read_addr),
         .o_red(o_red),

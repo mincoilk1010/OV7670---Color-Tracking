@@ -10,13 +10,13 @@ module cam_top
     parameter ADDR_W = 17
 )
 (
-    input clk,
-    input arstn,
-    input i_pclk,
-    input i_start,
-    input [7:0] i_pixel_byte,
-    input i_href,
-    input i_vsync,
+    input wire clk,
+    input wire arstn,
+    input wire i_pclk,
+    input wire i_start,
+    input wire [7:0] i_pixel_byte,
+    input wire i_href,
+    input wire i_vsync,
 
 
     inout wire io_siod,
