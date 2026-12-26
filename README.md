@@ -10,7 +10,7 @@ Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển
 
 | Red Color Tracking | Green Color Tracking | Blue Color Tracking |
 | :---: | :---: | :---: |
-| [![Demo Red](https://img.youtube.com/vi/C9cbxi1QwPM/hqdefault.jpg)](https://youtube.com/shorts/C9cbxi1QwPM) | [![Demo Green](https://img.youtube.com/vi/jDq5TNT-V7I/hqdefault.jpg)](https://youtube.com/shorts/jDq5TNT-V7I) | [![Demo Blue](https://img.youtube.com/vi/Hq3_MY85FcQ/hqdefault.jpg)](https://youtube.com/shorts/Hq3_MY85FcQ) |
+| [![Demo Red](https://img.youtube.com/vi/C9cbxi1QwPM/hqdefault.jpg)](https://youtube.com/shorts/C9cbxi1QwPM) | [![Demo Blue](https://img.youtube.com/vi/jDq5TNT-V7I/hqdefault.jpg)](https://youtube.com/shorts/jDq5TNT-V7I) | [![Demo Green](https://img.youtube.com/vi/Hq3_MY85FcQ/hqdefault.jpg)](https://youtube.com/shorts/Hq3_MY85FcQ) |
 
 ---
 
