@@ -1,6 +1,6 @@
 # OV7670 Real-Time Color Tracking on FPGA (Arty A7-35T)
 
-Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển khai hoàn toàn bằng **SystemVerilog** trên kit **Digilent Arty A7-35T (Artix-7 `xc7a35ticsg324-1L`)**, sử dụng camera **OV7670 (không FIFO)** và xuất hình qua **Pmod VGA** ($640\times480$ @ ~59,52 Hz).
+Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển khai hoàn toàn bằng **SystemVerilog** trên kit **Digilent Arty A7-35T**, sử dụng camera **OV7670 (không FIFO)** và xuất hình qua **Pmod VGA** ($640\times480$ @ ~59,52 Hz).
 
 ---
 
@@ -39,7 +39,7 @@ Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển
 
 ##  Tài nguyên & Định thời (Vivado Post-Implementation)
 
-- **Linh kiện:** `xc7a35ticsg324-1L` (Arty A7-35T)
+- **Linh kiện:** Arty A7-35T
 - **Utilization:** `714 LUT` (3,43%) · `563 FF` (1,35%) · `36,5 BRAM` (73,00%) · `2 DSP` (2,22%) · `38 IO` (18,10%)
 - **Timing:** `WNS = +4,026 ns` · `WHS = +0,096 ns` · `0 Failing Endpoints`
 
