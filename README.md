@@ -1,20 +1,20 @@
 # OV7670 Real-Time Color Tracking on FPGA (Arty A7-35T)
 
-Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển khai hoàn toàn bằng **SystemVerilog** trên kit **Digilent Arty A7-35T (Artix-7 `xc7a35ticsg324-1L`)**, sử dụng camera **OV7670 (không FIFO)** và xuất hình qua **Pmod VGA** ($640\times480$ @ ~59,52 Hz).
+Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển khai hoàn toàn bằng **SystemVerilog** trên kit **Digilent Arty A7-35T**, sử dụng camera **OV7670 (không FIFO)** và xuất hình qua **Pmod VGA** ($640\times480$ @ ~59,52 Hz).
 
 ---
 
-## 🎥 Video Demo
+## Video Demo
 
-> Nhấn vào ảnh bên dưới để xem video chạy thực tế trên YouTube:
+> Nhấn vào từng ảnh bên dưới để xem video chạy thực tế trên YouTube:
 
-[![Demo OV7670 Color Tracking](https://img.youtube.com/vi/<VIDEO_ID>/maxresdefault.jpg)](https://www.youtube.com/watch?v=<VIDEO_ID>)
-
-<!-- Hoặc nếu muốn phát video trực tiếp trên GitHub, kéo-thả file .mp4 vào đây và thay thế dòng trên -->
+| Red Color Tracking | Blue Color Tracking | Green Color Tracking |
+| :---: | :---: | :---: |
+| [![Demo Red](https://img.youtube.com/vi/C9cbxi1QwPM/hqdefault.jpg)](https://youtube.com/shorts/C9cbxi1QwPM) | [![Demo Blue](https://img.youtube.com/vi/jDq5TNT-V7I/hqdefault.jpg)](https://youtube.com/shorts/jDq5TNT-V7I) | [![Demo Green](https://img.youtube.com/vi/Hq3_MY85FcQ/hqdefault.jpg)](https://youtube.com/shorts/Hq3_MY85FcQ) |
 
 ---
 
-## ✨ Tính năng chính
+##  Tính năng chính
 
 - **Cấu hình OV7670 qua SCCB (200 kHz):** Máy trạng thái nạp tự động 75 thanh ghi sang định dạng **RGB444**, lái `SIOD` chuẩn open-drain (`1'bz`).
 - **Thu ảnh & Bộ nhớ khung Dual-Clock BRAM:** Ghép 2 byte/pixel, lấy mẫu $2\times2$ từ $640\times480 \to 320\times240$ (12-bit), đồng bộ giữa miền `PCLK` (camera) và `25 MHz` (VGA), phóng lại $2\times2$ ra màn hình $640\times480$.
@@ -25,7 +25,7 @@ Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển
 
 ---
 
-## 🎛️ Điều khiển trên Kit Arty A7-35T
+##  Điều khiển trên Kit Arty A7-35T
 
 | Phần cứng | Cổng RTL | Chức năng |
 | :--- | :--- | :--- |
@@ -37,26 +37,25 @@ Hệ thống thu ảnh và bám vật theo màu sắc thời gian thực triển
 
 ---
 
-## 📊 Tài nguyên & Định thời (Vivado Post-Implementation)
+##  Tài nguyên & Định thời (Vivado Post-Implementation)
 
-- **Linh kiện:** `xc7a35ticsg324-1L` (Arty A7-35T)
+- **Linh kiện:** Arty A7-35T
 - **Utilization:** `714 LUT` (3,43%) · `563 FF` (1,35%) · `36,5 BRAM` (73,00%) · `2 DSP` (2,22%) · `38 IO` (18,10%)
 - **Timing:** `WNS = +4,026 ns` · `WHS = +0,096 ns` · `0 Failing Endpoints`
 
 ---
 
-## 📁 Cấu trúc thư mục
+##  Cấu trúc thư mục
 
 ```text
 ├── src/                # Mã nguồn SystemVerilog (top, cam_*, sccb_master, vga_*, RGB_to_YCrBr, centroid, overlay...)
-├── sim/                # Testbench tự kiểm tra (Icarus Verilog + GTKWave)
-├── constraints/        # File ràng buộc chân & clock (.xdc) cho Arty A7-35T
+├── sim/                # Testbench tự kiểm tra (Icarus Verilog + GTKWave)       # File ràng buộc chân & clock (.xdc) cho Arty A7-35T
 └── docs/               # Báo cáo chi tiết dự án (PDF / LaTeX)
 ```
 
 ---
 
-## 🛠️ Mô phỏng nhanh (Icarus Verilog)
+##  Mô phỏng nhanh (Icarus Verilog)
 
 ```bash
 # Ví dụ chạy mô phỏng bộ SCCB và khởi tạo camera
@@ -66,7 +65,3 @@ iverilog -g2012 -I. -o sim/vga.out  sim/vga_top_tb.sv src/vga_top.sv src/vga_tim
 ```
 
 ---
-
-## 👤 Tác giả
-
-- **Bùi Quang Minh** — Khoa Điện tử Vi mạch, Học viện Kỹ thuật Mật mã (KMA)
