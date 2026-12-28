@@ -32,7 +32,7 @@ module top
     output wire [3:0] o_red,
     output wire [3:0] o_green,
     output wire [3:0] o_blue,
-    output wire [1:0] o_current_color
+    output wire [1:0] o
 );  
     localparam DEPTH  = IMG_W * IMG_H;
     localparam ADDR_W = $clog2(DEPTH);
