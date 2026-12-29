@@ -3,13 +3,13 @@
 module centroid #(
     parameter IMG_W     = 320,
     parameter IMG_H     = 240,
-    parameter MIN_COUNT = 200,
+    parameter MIN_COUNT = 200, //numbers of hit pixels must be > 200 to be centroid
     parameter X_W       = $clog2(IMG_W),
     parameter Y_W       = $clog2(IMG_H),
     parameter CNT_W     = $clog2(IMG_W*IMG_H + 1),
     parameter SUM_W     = CNT_W + ((X_W > Y_W) ? X_W : Y_W)
 )(
-    input  wire             pclk,
+    input  wire             pclk, //25Mhz
     input  wire             arstn,
     input  wire             i_frame_end,
     input  wire             i_valid,
@@ -53,7 +53,7 @@ module centroid #(
         end
     end
 
-    // ---------- 2. Chot + chia tuan tu (restoring) ----------
+
     typedef enum logic [1:0] {IDLE, DIV_X, DIV_Y} state_t;
     state_t state;
 

@@ -60,7 +60,7 @@ module top_tb();
 
     integer err_cfg = 0, err_cam = 0;
 
-    // ================= 1. Camera OV7670 gia lap =================
+    //Camera OV7670 gia lap
     integer frame_cnt = 0;
 
     task automatic cam_line(input en, input integer rw);
@@ -98,17 +98,17 @@ module top_tb();
         end
     end
 
-    // ================= 2. Monitor SCCB =================
+    //Monitor SCCB
     integer n_start = 0;
     always @(negedge sda) if (scl === 1'b1) n_start = n_start + 1;
 
-    // ================= 3. Monitor ghi BRAM =================
+    //Monitor ghi BRAM
     integer wr_cnt = 0, max_addr = 0, oob = 0, cap_frames = 0;
     integer exp_addr = 0, addr_err = 0;
 
     always @(posedge pclk) begin
         if (arstn && uut.wr_en === 1'b1) begin
-            if (uut.pixel_addr !== exp_addr) addr_err = addr_err + 1;   // dia chi tuan tu 0,1,2,...
+            if (uut.pixel_addr !== exp_addr) addr_err = addr_err + 1;  
             exp_addr = exp_addr + 1;
             wr_cnt   = wr_cnt + 1;
             if (uut.pixel_addr > max_addr)   max_addr = uut.pixel_addr;
@@ -127,7 +127,7 @@ module top_tb();
         end
     end
 
-    // ================= Dieu khien chinh =================
+    // Dieu khien chinh
     integer fs_at_done;
     integer xclk_edges = 0;
     always @(posedge xclk) xclk_edges = xclk_edges + 1;

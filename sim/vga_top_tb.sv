@@ -24,7 +24,7 @@ module vga_top_tb;
     );
 
     always #5  clk  = ~clk;      // 100 MHz
-    always #20 pclk = ~pclk;     // 25 MHz, doc lap voi clock VGA
+    always #20 pclk = ~pclk;     // 25 MHz
 
     wire vclk = DUT.clk_25Mhz;
     reg  check_en = 1'b0;

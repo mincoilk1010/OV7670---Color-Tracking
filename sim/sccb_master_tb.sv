@@ -1,19 +1,5 @@
 `timescale 1ns/1ps
-// =============================================================================
-// Ban sua cua testbench ban gui. Giu cau truc va ten goi cu (DUT, state_name,
-// check, do_reset, send_cmd, sim_camera_reg, TEST 0..4), thay doi:
-//   A. Slave gia dem theo CANH LEN cua SCL (ban cu dem theo canh xuong -> lech 1 bit)
-//   B. Them MONITOR tren day: dem START/STOP, dem xung SCL, kiem tra timing
-//   C. send_cmd kiem tra DUT dang IDLE truoc khi gui, va tu reset khi lenh that bai
-//   D. Kiem tra o_rdata o goc nhin cua HOST (sau khi giao dich xong), khong "chup" ben trong DUT
-//   E. Them test: doi cong giua luc dang truyen, ghi lien tiep, bus yen, ngau nhien
-//
-// Chay: iverilog -g2012 -o sim/sccb.out src/sccb_master.sv sim/sccb_master_tb_fixed.sv
-//       cd sim && vvp sccb.out  [+nodump] [+nrand=20]
-// =============================================================================
 module sccb_master_tb;
-
-    // ===================== 0. hang so =====================
     localparam [6:0]   SLAVE_ADDR   = 7'h21;
     localparam integer T_AA_NS      = 300;      // camera dat bit sau canh xuong SCL (datasheet 100..900 ns)
     localparam         ACK_EN       = 1'b1;     // slave keo SDA xuong o bit thu 9 cua phase ghi
@@ -31,7 +17,6 @@ module sccb_master_tb;
     parameter real MIN_T_BUF      = 1300.0;
     parameter real MIN_SCL_PERIOD = 2500.0;     // fSCL toi da 400 kHz
 
-    // ===================== 1. tin hieu =====================
     logic       clk        = 1'b0;
     logic       arstn      = 1'b1;
     logic       i_start    = 1'b0;
@@ -65,7 +50,7 @@ module sccb_master_tb;
         .o_busy         (o_busy)
     );
 
-    // Ten trang thai cho GTKWave (chuot phai -> Data Format -> ASCII)
+    //state name (for simulation)
     reg [8*16-1:0] state_name;
     always @(*) begin
         case (DUT.current_state)
@@ -84,8 +69,7 @@ module sccb_master_tb;
         endcase
     end
 
-    // ===================== 2. ham bao loi =====================
-    // msg la vector bit (khong dung kieu string) de chay duoc ca tren Icarus cu
+
     integer errors = 0;
     task automatic check(input logic condition, input [8*80-1:0] msg);
         begin
@@ -109,10 +93,7 @@ module sccb_master_tb;
         end
     endtask
 
-    // ===================== 3. slave gia (camera gia) =====================
-    // Slave chi nhin day SDA/SCL. Nguyen tac: DEM CANH LEN SCL.
-    //   canh len thu 1..8 = 8 bit du lieu (MSB truoc), canh len thu 9 = bit ACK/NA.
-    //   Canh xuong NGAY SAU START khong phai la ket thuc cua bit nao, nen khong duoc dem.
+    //virtual slave (camera)
     localparam [2:0] S_IDLE = 3'd0, S_RX_ID = 3'd1, S_RX_SUB = 3'd2,
                      S_RX_DATA = 3'd3, S_TX = 3'd4, S_WAIT_STOP = 3'd5;
 
@@ -205,11 +186,7 @@ module sccb_master_tb;
         end
     endtask
 
-    // ===================== 4. monitor tren day =====================
-    // Chi nhin day, khong nhin ben trong DUT. Kiem tra:
-    //   - moi lan SDA doi khi SCL cao chi duoc la START hoac STOP
-    //   - moi transaction co dung 1 START va (9 xung SCL x so phase) + 1 xung chuan bi STOP
-    //   - cac moc timing theo bang AC
+    //monitor cac gia tri tren bus
     logic mon_en = 1'b0;
     logic m_scl = 1'b1, m_sda = 1'b1;
     logic scl_now, sda_now;
@@ -311,7 +288,7 @@ module sccb_master_tb;
         m_sda = sda_now;
     end
 
-    // ===================== 5. driver =====================
+    // Driver
     integer     cmds_issued = 0;
     integer     n_cmd_fail  = 0;
     logic       cmd_failed  = 1'b0;
@@ -482,7 +459,7 @@ module sccb_master_tb;
         end
     endtask
 
-    // ===================== 6. cac test =====================
+    // Test cases
     integer i, nrand, r;
     logic [7:0] rs, rd;
 

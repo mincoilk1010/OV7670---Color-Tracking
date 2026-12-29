@@ -1,13 +1,5 @@
 `timescale 1ns / 1ps
 
-/*
- * Self-checking testbench for cam_init:
- *  - checks ov7670_rom content == rom.txt
- *  - bus idle before start
- *  - decodes SCCB bus (3-phase write) and compares with ROM
- *  - checks o_config_done
- */
-
 module cam_init_tb();
 
     localparam T_CLK            = 10;          // 100 MHz
@@ -65,9 +57,7 @@ module cam_init_tb();
     // 100 MHz clock
     always #(T_CLK/2) clk = ~clk;
 
-    //------------------------------------------------------------
-    // SCCB bus monitor
-    //------------------------------------------------------------
+    //sccb bus monitor
     reg     in_txn = 1'b0;
     integer bit_cnt = 0;
     integer phase   = 0;
@@ -109,9 +99,7 @@ module cam_init_tb();
         end
     end
 
-    //------------------------------------------------------------
-    // Main test
-    //------------------------------------------------------------
+    //main test
     integer i;
     reg     done_seen;
 

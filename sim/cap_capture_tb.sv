@@ -35,7 +35,7 @@ module cam_capture_tb;
     integer err = 0, j = 0, r, c;
     reg chk_en = 1'b0;
 
-    // ---------- monitor: kiem tra moi lan o_wr ----------
+    //monitor moi lan o_wr
     always @(negedge pclk) begin
         if (arstn && wr === 1'b1) begin
             if (!chk_en) begin
@@ -59,7 +59,7 @@ module cam_capture_tb;
         end
     end
 
-    // ---------- camera gia lap ----------
+    //virtual camera
     task send_row(input integer row);
         integer k;
         reg [11:0] p;
