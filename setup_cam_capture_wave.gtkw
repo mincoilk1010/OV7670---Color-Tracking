@@ -1,0 +1,30 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Tue Dec 29 10:59:08 2026
+[*]
+[dumpfile] "/home/minh-bui/Desktop/OV7670 - Color tracking/cam_capture.vcd"
+[dumpfile_mtime] "Mon Nov 23 02:56:25 2026"
+[dumpfile_size] 635589
+[savefile] "/home/minh-bui/Desktop/OV7670 - Color tracking/setup_cam_capture_wave.gtkw"
+[timestart] 214546000
+[size] 1920 992
+[pos] -144 -144
+*-18.299999 214742000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 273
+[signals_width] 174
+[sst_expanded] 1
+[sst_vpaned_height] 291
+@28
+cam_capture_tb.pclk
+cam_capture_tb.arstn
+cam_capture_tb.i_href
+cam_capture_tb.i_vsync
+@23
+cam_capture_tb.i_pixel_byte[7:0]
+@28
+cam_capture_tb.o_wr
+@22
+cam_capture_tb.o_pixel_addr[18:0]
+cam_capture_tb.o_pixel_data[11:0]
+[pattern_trace] 1
+[pattern_trace] 0
